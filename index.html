@@ -309,6 +309,7 @@ font-size:48px;
 
 .grid-3{
 grid-template-columns:1fr;
+gap:16px;
 }
 
 .stats-inner{
@@ -319,6 +320,59 @@ border-right:none;
 }
 .stat:nth-child(1),.stat:nth-child(2){
 border-bottom:1px solid var(--border);
+}
+
+}
+
+@media(max-width:600px){
+
+section{
+padding:60px 0;
+}
+
+.hero{
+padding:50px 0;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+.card{
+padding:24px;
+}
+
+.card h3{
+font-size:21px;
+}
+
+/* keep the timeline horizontal as a scrollable row */
+.timeline{
+flex-wrap:nowrap;
+overflow-x:auto;
+justify-content:flex-start;
+gap:12px;
+margin-top:30px;
+padding-bottom:10px;
+-webkit-overflow-scrolling:touch;
+}
+
+.step{
+flex:0 0 auto;
+padding:14px 20px;
+white-space:nowrap;
+}
+
+.arrow{
+flex:0 0 auto;
 }
 
 }
