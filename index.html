@@ -227,6 +227,12 @@ padding:36px;
 border-radius:24px;
 border:1px solid var(--border);
 transition:.3s;
+overflow:hidden;
+}
+
+.card h3,
+.card p{
+overflow-wrap:break-word;
 }
 
 .card:hover{
@@ -236,7 +242,10 @@ box-shadow:0 15px 35px rgba(0,0,0,.06);
 
 .card img{
 height:56px;
+width:auto;
+max-width:100%;
 margin-bottom:24px;
+object-fit:contain;
 }
 
 .card h3{
