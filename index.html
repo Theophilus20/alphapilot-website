@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AlphaPilot-Autonomous AI Trading Agent</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--cmc:#3861FB;
+--trust:#3375BB;
+--bnb:#F3BA2F;
+--dark:#111827;
+--gray:#6B7280;
+--light:#F9FAFB;
+--border:#E5E7EB;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:var(--dark);
+line-height:1.7;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+section{
+padding:100px 0;
+}
+
+h1,h2,h3{
+line-height:1.1;
+}
+
+p{
+color:var(--gray);
+}
+
+.btn{
+display:inline-block;
+padding:16px 28px;
+border-radius:14px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-primary{
+background:var(--dark);
+color:white;
+}
+
+.btn-primary:hover{
+transform:translateY(-2px);
+}
+
+/* ---- top nav: logo + socials ---- */
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:22px 0;
+}
+
+.nav-brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.nav-brand img{
+height:40px;
+width:auto;
+border-radius:10px;
+}
+
+.nav-brand span{
+font-weight:800;
+font-size:18px;
+}
+
+.nav-socials{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.nav-socials a{
+display:inline-flex;
+color:var(--dark);
+transition:.3s;
+}
+
+.nav-socials a:hover{
+opacity:.6;
+transform:translateY(-2px);
+}
+
+.nav-socials svg{
+width:24px;
+height:24px;
+fill:currentColor;
+}
+
+.hero{
+padding:90px 0 90px;
+background:
+radial-gradient(circle at top left,#3861fb12,transparent 30%),
+radial-gradient(circle at top right,#f3ba2f20,transparent 30%);
+}
+
+.hero-inner{
+max-width:760px;
+}
+
+.hero h1{
+font-size:72px;
+font-weight:900;
+margin-bottom:24px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+max-width:650px;
+}
+
+.badges{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.badge{
+padding:10px 16px;
+background:#f5f7fb;
+border-radius:999px;
+font-size:14px;
+font-weight:600;
+}
+
+.logos{
+display:flex;
+justify-content:center;
+gap:60px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logos img{
+height:60px;
+opacity:.95;
+}
+
+/* ---- stats strip ---- */
+.stats{
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+background:var(--light);
+}
+.stats-inner{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+}
+.stat{
+padding:44px 24px;
+text-align:center;
+border-right:1px solid var(--border);
+}
+.stat:last-child{
+border-right:none;
+}
+.stat .num{
+font-size:38px;
+font-weight:900;
+color:var(--dark);
+letter-spacing:-.02em;
+line-height:1;
+margin-bottom:10px;
+}
+.stat .lab{
+font-size:14px;
+font-weight:600;
+color:var(--gray);
+}
+
+.section-title{
+font-size:48px;
+font-weight:800;
+margin-bottom:20px;
+text-align:center;
+}
+
+.section-sub{
+max-width:700px;
+margin:auto;
+text-align:center;
+margin-bottom:60px;
+}
+
+.grid-3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.card{
+background:white;
+padding:36px;
+border-radius:24px;
+border:1px solid var(--border);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,.06);
+}
+
+.card img{
+height:56px;
+margin-bottom:24px;
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:24px;
+}
+
+.timeline{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:25px;
+flex-wrap:wrap;
+margin-top:50px;
+}
+
+.step{
+background:white;
+border:1px solid var(--border);
+padding:20px 30px;
+border-radius:18px;
+font-weight:700;
+}
+
+.arrow{
+font-size:24px;
+color:#bbb;
+}
+
+.footer{
+padding:60px 0;
+text-align:center;
+border-top:1px solid var(--border);
+}
+
+.footer-socials{
+display:flex;
+justify-content:center;
+gap:22px;
+margin-bottom:24px;
+}
+
+.footer-socials a{
+display:inline-flex;
+color:var(--dark);
+transition:.3s;
+}
+
+.footer-socials a:hover{
+opacity:.6;
+transform:translateY(-2px);
+}
+
+.footer-socials svg{
+width:26px;
+height:26px;
+fill:currentColor;
+}
+
+.footer p{
+max-width:700px;
+margin:auto;
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:48px;
+}
+
+.grid-3{
+grid-template-columns:1fr;
+}
+
+.stats-inner{
+grid-template-columns:repeat(2,1fr);
+}
+.stat:nth-child(2){
+border-right:none;
+}
+.stat:nth-child(1),.stat:nth-child(2){
+border-bottom:1px solid var(--border);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAV: LOGO + SOCIALS -->
+<div class="container">
+<nav class="nav">
+
+<div class="nav-brand">
+<img src="/images/Alpha (2).png" alt="AlphaPilot logo">
+<span>AlphaPilot</span>
+</div>
+
+<div class="nav-socials">
+
+<a href="https://github.com/Theophilus20/AlphaPilot-autonomous-AI-trading-agent" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.37-1.34-1.74-1.34-1.74-1.09-.73.08-.72.08-.72 1.2.08 1.83 1.21 1.83 1.21 1.07 1.79 2.81 1.27 3.5.97.11-.76.42-1.27.76-1.56-2.67-.3-5.47-1.31-5.47-5.81 0-1.28.47-2.33 1.24-3.15-.12-.3-.54-1.51.12-3.15 0 0 1.01-.32 3.3 1.2.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.28-1.52 3.29-1.2 3.29-1.2.66 1.64.24 2.85.12 3.15.77.82 1.24 1.87 1.24 3.15 0 4.51-2.81 5.5-5.49 5.79.43.36.81 1.09.81 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.83.56C20.57 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+</a>
+
+<a href="https://x.com/AlphaPilotAgent" target="_blank" rel="noopener" aria-label="X (Twitter)">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</a>
+
+</div>
+
+</nav>
+</div>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-inner">
+
+<div class="badges">
+<div class="badge">CoinMarketCap</div>
+<div class="badge">Trust Wallet</div>
+<div class="badge">BNB Chain</div>
+</div>
+
+<h1>
+AlphaPilot
+</h1>
+
+<p>
+AlphaPilot is an autonomous AI trading agent. It reads live
+CoinMarketCap signals, decides each move with an LLM running a
+disciplined contrarian strategy, enforces hard risk guardrails in
+code, and executes self-custody swaps on BNB Chain through the Trust
+Wallet Agent Kit fully on-chain.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats">
+<div class="container">
+<div class="stats-inner">
+
+<div class="stat">
+<div class="num">AI</div>
+<div class="lab">LLM-driven decisions</div>
+</div>
+
+<div class="stat">
+<div class="num">100%</div>
+<div class="lab">Self-custody execution</div>
+</div>
+
+<div class="stat">
+<div class="num">On-chain</div>
+<div class="lab">Every trade verifiable</div>
+</div>
+
+<div class="stat">
+<div class="num">BNB</div>
+<div class="lab">Chain &amp; settlement</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<section id="stack">
+
+<div class="container">
+
+<h2 class="section-title">
+Built on a Powerful Stack
+</h2>
+
+<div class="grid-3">
+
+<div class="card">
+
+<img src="/images/cmc (2).png">
+
+<h3>CoinMarketCap</h3>
+
+<p>
+Provides the market intelligence layer live quotes, momentum, and
+the Fear &amp; Greed index that AlphaPilot uses to evaluate
+conditions and make data-driven decisions.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="/images/trustwallet.png">
+
+<h3>Trust Wallet</h3>
+
+<p>
+The sole execution layer. The Trust Wallet Agent Kit signs every swap
+locally, so AlphaPilot never holds a private key self-custody is
+preserved end to end.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="/images/logo.svg">
+
+<h3>BNB Chain</h3>
+
+<p>
+The blockchain where AlphaPilot settles and verifies every trade,
+routed through on-chain liquidity and publicly verifiable on BscScan.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+How It Works
+</h2>
+
+<div class="timeline">
+
+<div class="step">Market Data</div>
+<div class="arrow">→</div>
+
+<div class="step">AI Analysis</div>
+<div class="arrow">→</div>
+
+<div class="step">Risk Checks</div>
+<div class="arrow">→</div>
+
+<div class="step">Execution</div>
+<div class="arrow">→</div>
+
+<div class="step">Verification</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+
+<div class="container">
+
+<div class="footer-socials">
+
+<a href="https://github.com/Theophilus20/AlphaPilot-autonomous-AI-trading-agent" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.37-1.34-1.74-1.34-1.74-1.09-.73.08-.72.08-.72 1.2.08 1.83 1.21 1.83 1.21 1.07 1.79 2.81 1.27 3.5.97.11-.76.42-1.27.76-1.56-2.67-.3-5.47-1.31-5.47-5.81 0-1.28.47-2.33 1.24-3.15-.12-.3-.54-1.51.12-3.15 0 0 1.01-.32 3.3 1.2.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.28-1.52 3.29-1.2 3.29-1.2.66 1.64.24 2.85.12 3.15.77.82 1.24 1.87 1.24 3.15 0 4.51-2.81 5.5-5.49 5.79.43.36.81 1.09.81 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.83.56C20.57 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+</a>
+
+<a href="https://x.com/AlphaPilotAgent" target="_blank" rel="noopener" aria-label="X (Twitter)">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</a>
+
+</div>
+
+<p>
+AlphaPilot autonomous, rules-bound, self-custody trading on BNB Chain.
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
